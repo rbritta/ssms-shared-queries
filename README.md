@@ -102,7 +102,7 @@ load.
 and set the *Repository URL* (HTTPS), *Branch* (default `main`), and *Queries folder*
 (default `queries`).
 
-**3. Use it:** open **Tools > SSMS Shared Queries**, click **Sync**, and you are live.
+**3. Use it:** open **Tools > SSMS Shared Queries**, click **Sync**, and the shared library appears in the panel.
 
 <div align="center">
 
@@ -159,7 +159,7 @@ and set the *Repository URL* (HTTPS), *Branch* (default `main`), and *Queries fo
 
 There is no official Microsoft marketplace for SSMS extensions (they are
 unsupported, and the Visual Studio Marketplace targets Visual Studio, not SSMS). So
-this project ships the way capable SSMS tools do:
+this project ships the way other SSMS tools do:
 
 - **GitHub Releases** - every `vX.Y.Z` tag is built by CI and published with the
   `.vsix` attached and the CHANGELOG section of that version as its notes. This is
@@ -218,6 +218,11 @@ src/SsmsSharedQueries/             classic VSPackage, net472, amd64
 tests/SsmsSharedQueries.Tests/     xUnit, links the pure logic (no VS SDK)
 tools/                             release notes and coverage summary for CI
 ```
+
+## Background
+
+SSMS Shared Queries was written in June 2026 for a team at the author's workplace, which tried it out. It has been
+open source since its first release; v1.2.2 is the fifth.
 
 ## Contributing
 
