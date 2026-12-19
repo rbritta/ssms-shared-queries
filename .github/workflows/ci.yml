@@ -18,15 +18,15 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
           # no NuGet cache: setup-dotnet caches from packages.lock.json files, which this repo does not keep
@@ -47,7 +47,7 @@ jobs:
         run: ./tools/coverage-summary.ps1 -Path TestResults
 
       - name: Upload VSIX artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: SsmsSharedQueries-vsix
           path: src/SsmsSharedQueries/bin/Release/SsmsSharedQueries.vsix

@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- The build runs on `Microsoft.VSSDK.BuildTools` 17.14.2142 and the tests on `Microsoft.NET.Test.Sdk` 18.13.0, `xunit` 2.9.3
+  and `xunit.runner.visualstudio` 4.0.2; the workflows on `actions/checkout` 7, `actions/setup-dotnet` 6,
+  `actions/upload-artifact` 7, `microsoft/setup-msbuild` 3 and `softprops/action-gh-release` 3.
+
 ### Fixed
 - Dependabot's NuGet check failed on every run: it reads the project before a restore, on Linux, where the VS SDK
   build targets do not exist yet, and the project imported them unconditionally. The import now waits for the file.
