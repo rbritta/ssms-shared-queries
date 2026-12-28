@@ -52,9 +52,11 @@ After a bump, build from clean (delete `src\SsmsSharedQueries\obj`, or `msbuild 
 can keep the previous version in `obj\Release\extension.vsixmanifest`. CI always builds from a clean checkout.
 
 Bump all three together, move the `Unreleased` notes in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`, push, wait
-for CI, then push a `vX.Y.Z` tag. The release workflow builds and tests the VSIX and publishes a GitHub Release with
-it, the CHANGELOG section of that version as its notes (`tools/release-notes.ps1` refuses a tag that does not name the
-manifest version).
+for CI, then push a `vX.Y.Z` tag. The release workflow builds and tests the VSIX in a job with read access only; a second job,
+which runs no repository code, signs a build provenance attestation for it (`gh attestation verify
+SsmsSharedQueries.vsix --repo rbritta/ssms-shared-queries`) and publishes a GitHub Release with it, the CHANGELOG
+section of that version as its notes (`tools/release-notes.ps1` refuses a tag that does not name the manifest
+version).
 
 ## Style
 

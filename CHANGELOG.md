@@ -6,10 +6,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- The VSIX of a release carries a signed build provenance attestation: `gh attestation verify SsmsSharedQueries.vsix
+  --repo rbritta/ssms-shared-queries` shows the commit and the workflow that built it. The release workflow builds and
+  tests in a job with read access only, and signs and publishes in a second one that runs no code from the repository.
+
 ### Changed
 - The build runs on `Microsoft.VSSDK.BuildTools` 17.14.2142 and the tests on `Microsoft.NET.Test.Sdk` 18.13.0, `xunit` 2.9.3
   and `xunit.runner.visualstudio` 4.0.2; the workflows on `actions/checkout` 7, `actions/setup-dotnet` 6,
-  `actions/upload-artifact` 7, `microsoft/setup-msbuild` 3 and `softprops/action-gh-release` 3.
+  `actions/upload-artifact` 7 and `microsoft/setup-msbuild` 3, and the release is created with the GitHub CLI in place of
+  `softprops/action-gh-release`.
 
 ### Fixed
 - Dependabot's NuGet check failed on every run: it reads the project before a restore, on Linux, where the VS SDK
